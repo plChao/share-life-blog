@@ -3,7 +3,7 @@
 
 theme = "blowfish"
 # 正式網址(部署前請確認)
-baseURL = "https://share-life-blog.apcs99.workers.dev/"
+baseURL = "https://plchao.github.io/share-life-blog/"
 defaultContentLanguage = "zh-tw"
 hasCJKLanguage = true
 

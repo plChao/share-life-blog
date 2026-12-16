@@ -33,7 +33,8 @@ front matter 的 `tags` 第一個放主題名稱(要和上表一字不差),後�
 新增主題:在 `data/categories.yaml` 加一筆(tag、說明、圖示),首頁卡片和文章頁篩選就會出現。
 
 文章資料夾裡放 `feature.jpg`(或檔名含 feature / cover / thumbnail 的圖)就會當作縮圖和文章頂部大圖,建議寬度 1200px 以上。
-`draft: true` 的文章只在 `./run.sh` 預覽看得到,改成 `false` 才會發布。現有三篇範例文章都是草稿,正式上線前改寫或刪除。
+`draft: true` 的文章只在 `./run.sh` 預覽看得到,改成 `false` 才會發布。
+嵌入 YouTube 影片:在文章裡寫 `{{< youtube 影片ID >}}`(影片ID 是網址 `watch?v=` 後面那串)。
 
 關於頁在 `content/about/index.md`。
 
@@ -60,4 +61,6 @@ front matter 的 `tags` 第一個放主題名稱(要和上表一字不差),後�
 
 ## 部署
 
-部署前清掉舊的建置結果:`rm -rf public && hugo --gc --minify`,再用 `wrangler deploy` 上傳 `public/`。`config/_default/hugo.toml` 的 `baseURL` 部署前請確認。
+網站放在 GitHub Pages:<https://plchao.github.io/share-life-blog/>。
+推到 `main` 就會由 `.github/workflows/deploy.yml` 自動建置並部署,在 repo 的 Actions 頁可以看進度。
+workflow 會用 GitHub Pages 的網址當 `baseURL`;`config/_default/hugo.toml` 的 `baseURL` 也設成同一個網址。
