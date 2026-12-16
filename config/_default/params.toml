@@ -1,0 +1,100 @@
+# -- 主題選項 --
+# https://blowfish.page/docs/configuration/#theme-parameters
+
+colorScheme = "forest"
+logo = "img/logo.png"
+defaultAppearance = "light"
+autoSwitchAppearance = false
+
+enableA11y = false
+enableSearch = true
+enableCodeCopy = false
+enableStructuredBreadcrumbs = true
+
+replyByEmail = false
+
+# 文章都放在 content/posts/,主題用 tags 區分(見 data/categories.yaml)
+mainSections = ["posts"]
+
+disableImageOptimization = false
+disableTextInHeader = false
+defaultSocialImage = "img/og-default.jpg"
+hotlinkFeatureImage = false
+
+highlightCurrentMenuArea = true
+smartTOC = true
+smartTOCHideUnfocusedChildren = true
+
+[header]
+  layout = "fixed-fill"
+
+[footer]
+  showMenu = false
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = false
+  showScrollToTop = true
+
+[homepage]
+  # 首頁用自己的版面(layouts/index.html),下面兩個只給主題預設值參考
+  layout = "custom"
+  showRecent = true
+  showRecentItems = 5
+  showMoreLink = true
+  showMoreLinkDest = "/posts/"
+  cardView = true
+
+[article]
+  showDate = true
+  showViews = false
+  showLikes = false
+  showDateUpdated = false
+  showAuthor = true
+  showHero = true
+  heroStyle = "big"
+  showBreadcrumbs = true
+  showDraftLabel = true
+  showEdit = false
+  seriesOpened = false
+  showHeadingAnchors = true
+  showPagination = true
+  showReadingTime = true
+  showReadingProgress = false
+  showTableOfContents = true
+  showRelatedContent = true
+  relatedContentLimit = 3
+  showTaxonomies = true
+  showCategories = false
+  showTags = true
+  showWordCount = false
+  sharingLinks = [ "facebook", "line" ]
+  showZenMode = false
+
+[list]
+  showHero = false
+  showBreadcrumbs = true
+  showSummary = true
+  showViews = false
+  showLikes = false
+  showTableOfContents = false
+  showCards = true
+  orderByWeight = false
+  groupByYear = false
+  cardView = true
+  cardViewScreenWidth = false
+  constrainItemsWidth = false
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]
+
+[taxonomy]
+  showTermCount = true
+  showHero = false
+  showBreadcrumbs = true
+  cardView = true
+
+[term]
+  showHero = false
+  showBreadcrumbs = true
+  groupByYear = false
+  cardView = true

@@ -1,0 +1,22 @@
+disabled = false
+locale = "zh-TW"
+label = "繁體中文"
+weight = 1
+title = "濂的分享欲"
+
+[params]
+  displayName = "繁中"
+  isoCode = "zh-tw"
+  rtl = false
+  dateFormat = "2006年1月2日"
+  description = "濂的分享欲｜森林智慧生活誌：佛法生活智慧、生活隨想、生活設計。一點知識，一份智慧，一種溫暖。"
+
+[params.author]
+  name = "濂"
+  image = "img/logo.png"
+  headline = "一點知識，一份智慧，一種溫暖。"
+  bio = "讓分享，成為生活的風景。"
+  # 之後有 YouTube、Facebook 等再加上,例如:
+  # links = [
+  #   { youtube = "https://www.youtube.com/@xxx" },
+  # ]

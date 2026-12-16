@@ -1,0 +1,7 @@
+{{/* 回傳文章所屬的主題(data/categories.yaml 裡第一個出現在文章 tags 的那筆),沒有就回傳空 dict */}}
+{{ $dictTheme := dict }}
+{{ $listTag := .Params.tags | default slice }}
+{{ range hugo.Data.categories }}
+  {{ if and (not $dictTheme) (in $listTag .tag) }}{{ $dictTheme = . }}{{ end }}
+{{ end }}
+{{ return $dictTheme }}

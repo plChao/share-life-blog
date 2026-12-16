@@ -1,0 +1,13 @@
+{{/* 品牌插畫小圖示:傳入名稱 lotus / trees / house / leaf / sprout */}}
+{{- $name := . -}}
+{{- if eq $name "lotus" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="52" rx="24" ry="5" fill="#A9B99A"/><path d="M32 12c6 7 7 18 0 30-7-12-6-23 0-30z" fill="#F2B8C0"/><path d="M14 22c9 1 15 9 18 20-11-1-17-9-18-20z" fill="#EBA0AC"/><path d="M50 22c-9 1-15 9-18 20 11-1 17-9 18-20z" fill="#EBA0AC"/><path d="M6 34c9-2 18 2 26 9-10 3-19 1-26-9z" fill="#F5CBD0"/><path d="M58 34c-9-2-18 2-26 9 10 3 19 1 26-9z" fill="#F5CBD0"/><circle cx="32" cy="40" r="3.5" fill="#E2B34F"/></svg>
+{{- else if eq $name "trees" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="26" ry="4" fill="#A9B99A"/><rect x="20" y="44" width="4" height="11" rx="1" fill="#76634D"/><path d="M22 6l12 20h-6l9 14h-7l7 9H8l7-9H8l9-14h-6z" fill="#526B4D"/><rect x="42" y="46" width="4" height="9" rx="1" fill="#76634D"/><path d="M44 16l9 15h-5l7 11h-6l6 7H33l6-7h-6l7-11h-5z" fill="#7E9670"/></svg>
+{{- else if eq $name "house" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="26" ry="4" fill="#A9B99A"/><path d="M12 30h40v25H12z" fill="#E8D7B5"/><path d="M6 32L32 12l26 20-4 4-22-17-22 17z" fill="#526B4D"/><path d="M27 40a5 5 0 0110 0v15H27z" fill="#76634D"/><rect x="15" y="37" width="8" height="7" rx="1" fill="#A9B99A"/><rect x="41" y="37" width="8" height="7" rx="1" fill="#A9B99A"/><g fill="none" stroke="#C49A5A" stroke-width="2.6" stroke-linecap="round"><path d="M41 9a12 12 0 0113 6"/><path d="M42 3a18 18 0 0118 9"/></g></svg>
+{{- else if eq $name "sprout" -}}
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V32" stroke="#526B4D" stroke-width="3" stroke-linecap="round"/><path d="M32 34C30 20 18 14 8 16c2 12 12 19 24 18z" fill="#7E9670"/><path d="M32 30c2-12 12-18 22-16-2 11-11 17-22 16z" fill="#A9B99A"/></svg>
+{{- else -}}
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54C10 26 28 10 56 8c-2 28-18 44-48 46z" fill="#A9B99A"/><path d="M8 54C22 40 34 28 50 14" stroke="#526B4D" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+{{- end -}}

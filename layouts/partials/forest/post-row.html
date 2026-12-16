@@ -1,0 +1,25 @@
+{{/* 一篇文章的橫向卡片:縮圖、分類、標題、摘要、閱讀時間 */}}
+{{ $thumb := "" }}
+{{ with .Resources.ByType "image" }}
+  {{ range slice "*feature*" "*cover*" "*thumbnail*" }}
+    {{ if not $thumb }}{{ $thumb = $.Resources.GetMatch . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $dictTheme := partial "forest/theme-of.html" . }}
+{{ $icon := $dictTheme.icon | default "leaf" }}
+<a class="fh-post" href="{{ .RelPermalink }}">
+  <span class="fh-post-thumb">
+    {{ with $thumb }}
+      {{ $img := .Fill "480x300 Center webp" }}
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" class="nozoom">
+    {{ else }}
+      <span class="fh-post-thumb-icon">{{ partial "forest/icon.html" $icon }}</span>
+    {{ end }}
+  </span>
+  <span class="fh-post-text">
+    <span class="fh-post-cat">{{ $dictTheme.tag | default "分享" }}{{ if .Draft }} · 草稿{{ end }}</span>
+    <span class="fh-post-title">{{ .Title }}</span>
+    {{ with .Description | default .Summary }}<span class="fh-post-desc">{{ . | plainify }}</span>{{ end }}
+    <span class="fh-post-meta">{{ .Date.Format "2006.01.02" }} · 約 {{ .ReadingTime }} 分鐘</span>
+  </span>
+</a>

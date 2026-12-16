@@ -1,0 +1,16 @@
+# -- 主選單 --
+# 三個主題(佛法生活智慧、生活隨想、生活設計)不放選單,在「文章」頁用 tag 篩選
+[[main]]
+  name = "首頁"
+  pageRef = "/"
+  weight = 10
+
+[[main]]
+  name = "文章"
+  pageRef = "posts"
+  weight = 20
+
+[[main]]
+  name = "關於濂"
+  pageRef = "about"
+  weight = 30

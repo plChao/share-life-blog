@@ -1,0 +1,97 @@
+{{ define "main" }}
+  {{/* 首頁:森林 hero → 分類卡片 → 最新分享 + 濂的話 */}}
+  {{ $listPost := where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{ $heroImg := resources.Get "img/hero-forest.png" }}
+
+  <section class="fh-hero" aria-labelledby="fh-title">
+    {{/* 背景:禪意山林與蓮花溪流,輸出大小兩種 webp 給不同螢幕寬度 */}}
+    {{ with $heroImg }}
+      {{ $imgLarge := .Resize "1672x webp q82" }}
+      {{ $imgSmall := .Resize "900x webp q80" }}
+      <img class="fh-hero-bg nozoom" src="{{ $imgLarge.RelPermalink }}"
+        srcset="{{ $imgSmall.RelPermalink }} 900w, {{ $imgLarge.RelPermalink }} 1672w" sizes="100vw"
+        width="{{ $imgLarge.Width }}" height="{{ $imgLarge.Height }}" alt="" fetchpriority="high">
+    {{ end }}
+    <div class="fh-leaves" aria-hidden="true">
+      {{ range seq 6 }}<span class="fh-leaf fh-leaf-{{ . }}">{{ partial "forest/icon.html" "leaf" }}</span>{{ end }}
+    </div>
+    <div class="fh-hero-text">
+      <h1 id="fh-title" class="fh-title">{{ site.Title }}</h1>
+      <svg class="fh-stroke" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M8 30C120 8 330 2 592 12c-190 0-390 8-560 26z" fill="#C49A5A" opacity=".85"/>
+      </svg>
+      <p class="fh-slogan">{{ .Params.slogan }}</p>
+      <p class="fh-subslogan">{{ .Params.subSlogan }}</p>
+    </div>
+  </section>
+
+  <nav class="fh-cats" aria-label="文章主題">
+    {{ $pagePosts := site.GetPage "posts" }}
+    {{ range hugo.Data.categories }}
+      {{ $strTag := .tag }}
+      {{ $intCount := 0 }}
+      {{ range $listPost }}{{ if in (.Params.tags | default slice) $strTag }}{{ $intCount = add $intCount 1 }}{{ end }}{{ end }}
+      <a class="fh-cat" href="{{ $pagePosts.RelPermalink }}?tag={{ .tag }}">
+        <span class="fh-cat-icon">{{ partial "forest/icon.html" .icon }}</span>
+        <span class="fh-cat-text">
+          <span class="fh-cat-title">{{ .tag }}</span>
+          <span class="fh-cat-desc">{{ .desc }}{{ if $intCount }} <span class="fh-cat-count">· {{ $intCount }} 篇</span>{{ end }}</span>
+        </span>
+        <span class="fh-cat-arrow" aria-hidden="true">›</span>
+      </a>
+    {{ end }}
+  </nav>
+
+  <div class="fh-body">
+    <section class="fh-latest" aria-labelledby="fh-latest-title">
+      <div class="fh-sec-head">
+        <h2 id="fh-latest-title" class="fh-sec-title"><span class="fh-sec-icon">{{ partial "forest/icon.html" "sprout" }}</span>最新分享</h2>
+        {{ with site.GetPage "posts" }}<a class="fh-more" href="{{ .RelPermalink }}">看更多 ›</a>{{ end }}
+      </div>
+      {{ range first 5 $listPost }}
+        {{ partial "forest/post-row.html" . }}
+      {{ else }}
+        <p class="fh-empty">第一篇分享正在醞釀中，敬請期待。</p>
+      {{ end }}
+    </section>
+
+    <aside class="fh-side">
+      {{/* 好句卡片:從「好句收錄」文章隨機挑一句(assets/js/quote-card.js),可換一句、可點進去看解釋。
+           沒有那篇文章時,顯示首頁 front matter 的 quote */}}
+      {{ $pageQuote := site.GetPage "posts/good-quotes" }}
+      {{ $listQuote := slice }}
+      {{ with $pageQuote }}
+        {{ range .Params.quotes }}
+          {{ $listQuote = $listQuote | append (dict "text" .text "source" .source "url" (printf "%s#%s" $pageQuote.RelPermalink .id)) }}
+        {{ end }}
+      {{ end }}
+      <figure class="fh-quote" id="quoteCard">
+        {{ if $listQuote }}
+          {{ $dictFirst := index $listQuote 0 }}
+          <p class="fh-quote-label">好句</p>
+          <blockquote id="quoteText" data-text="{{ $dictFirst.text }}"><p>{{ $dictFirst.text }}</p></blockquote>
+          <figcaption id="quoteSource">— {{ $dictFirst.source }}</figcaption>
+          <div class="fh-quote-actions">
+            <a class="fh-quote-btn" id="quoteLink" href="{{ $dictFirst.url }}">看解釋 ›</a>
+            <button type="button" class="fh-quote-btn fh-quote-btn-ghost" id="quoteNext" hidden>換一句 ↻</button>
+          </div>
+          <script type="application/json" id="quoteData">{{ $listQuote | jsonify | safeJS }}</script>
+        {{ else }}
+          <blockquote>
+            {{ range .Params.quote }}<p>{{ . }}</p>{{ end }}
+          </blockquote>
+          <figcaption>— {{ site.Params.author.name }}</figcaption>
+        {{ end }}
+        <span class="fh-quote-sprout" aria-hidden="true">{{ partial "forest/icon.html" "sprout" }}</span>
+      </figure>
+      {{ if $listQuote }}
+        {{ $js := resources.Get "js/quote-card.js" | resources.Minify | resources.Fingerprint }}
+        <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+      {{ end }}
+      <div class="fh-about">
+        {{ .Content }}
+        {{ with site.GetPage "about" }}<a class="fh-more" href="{{ .RelPermalink }}">認識濂 ›</a>{{ end }}
+      </div>
+    </aside>
+  </div>
+{{ end }}

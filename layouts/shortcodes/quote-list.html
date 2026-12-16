@@ -1,0 +1,12 @@
+{{- /* 好句收錄:把文章 front matter 的 quotes 輸出成 markdown(標題、引文、出處、解釋、相關文章)。
+       用 {{% quote-list %}} 呼叫,標題才會進目錄;每句的錨點是 id,首頁卡片的「看解釋」會連到這裡 */ -}}
+{{- range .Page.Params.quotes -}}
+{{- $strBlock := printf "## %s {#%s}\n\n> %s\n>\n> —— %s\n\n%s\n" .title .id .text .source (trim .explain "\n") -}}
+{{- with .related -}}
+  {{- with site.GetPage . -}}
+    {{- $strBlock = printf "%s\n相關文章：[%s](%s)\n" $strBlock .Title .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $strBlock | safeHTML -}}
+{{ "\n" }}
+{{- end -}}

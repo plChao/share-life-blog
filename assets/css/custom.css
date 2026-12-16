@@ -1,0 +1,346 @@
+/* 濂的分享欲:森林微風 × 智慧溫暖 × 自在分享
+   色票:森林綠 #526B4D、嫩葉綠 #A9B99A、暖米色 #E8D7B5、晨光金 #C49A5A、木質棕 #76634D */
+:root {
+  --fh-forest: #526B4D;
+  --fh-leaf: #A9B99A;
+  --fh-beige: #E8D7B5;
+  --fh-gold: #C49A5A;
+  --fh-wood: #76634D;
+  --fh-paper: #FBF7EE;
+  --fh-ink: #3E3A2F;
+  --fh-display: "LXGW WenKai TC", "Noto Serif TC", serif;
+  --fh-shadow: 0 10px 30px -12px rgba(118, 99, 77, .35);
+}
+
+html { scroll-padding-top: 96px; }
+body {
+  font-family: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(196, 154, 90, .12), transparent 60%),
+    radial-gradient(900px 500px at 0% 30%, rgba(169, 185, 154, .16), transparent 60%),
+    var(--fh-paper);
+}
+
+/* ---------- 頁首 ---------- */
+.fh-logo { width: 56px; height: 56px; border-radius: 999px; box-shadow: 0 2px 10px rgba(118, 99, 77, .3); }
+.fh-brand, .fh-brand:hover, .fh-brand span { text-decoration: none !important; }
+.fh-brand { display: flex; flex-direction: column; line-height: 1.15; margin-left: .35rem; }
+.fh-brand-name { font-family: var(--fh-display); font-weight: 700; font-size: 1.55rem; color: var(--fh-forest); letter-spacing: .04em; }
+.fh-brand-sub { font-family: var(--fh-display); font-size: .82rem; color: var(--fh-wood); letter-spacing: .25em; }
+#menu-button + * , .main-menu nav a { font-weight: 500; }
+.main-menu .active { color: var(--fh-forest); }
+.main-menu a:not(.fh-brand) span.active, .main-menu a:not(.fh-brand):hover span { text-decoration: underline; text-decoration-color: var(--fh-gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* ---------- 首頁 hero ---------- */
+.fh-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  /* 主題的固定頁首下面有 148px 的佔位,頁首本身約 64px,往上補齊讓 hero 緊貼頁首 */
+  margin-top: -84px;
+  min-height: clamp(420px, 42vw, 620px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgba(255, 245, 210, .95), transparent 70%),
+    linear-gradient(180deg, #F6EBCF 0%, #F3EAD2 55%, var(--fh-paper) 100%);
+}
+.fh-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% 38%;
+  pointer-events: none;
+}
+/* 下緣淡入頁面米色,接分類卡片 */
+.fh-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, var(--fh-paper));
+  pointer-events: none;
+  z-index: 1;
+}
+.fh-hero-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 3rem 6rem;
+  background: radial-gradient(closest-side, rgba(255, 250, 235, .78), rgba(255, 250, 235, .4) 65%, transparent);
+}
+.fh-title {
+  font-family: var(--fh-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 1.05;
+  letter-spacing: .08em;
+  margin: 0;
+  color: var(--fh-forest);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .6), 0 8px 24px rgba(82, 107, 77, .18);
+}
+.fh-stroke { display: block; width: min(520px, 80vw); height: 26px; margin: .2rem auto .9rem; }
+.fh-slogan {
+  font-family: var(--fh-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+  color: var(--fh-ink);
+  letter-spacing: .12em;
+  margin: 0;
+}
+.fh-subslogan {
+  font-family: var(--fh-display);
+  font-size: clamp(1rem, 1.9vw, 1.3rem);
+  color: var(--fh-wood);
+  letter-spacing: .14em;
+  margin: .6rem 0 0;
+}
+
+/* 飄落的葉子 */
+.fh-leaves { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.fh-leaf { position: absolute; top: -40px; width: 26px; height: 26px; opacity: .85; animation: fh-fall 14s linear infinite; }
+.fh-leaf svg { width: 100%; height: 100%; }
+.fh-leaf-1 { left: 30%; animation-delay: 0s; }
+.fh-leaf-2 { left: 46%; animation-delay: 4s; width: 20px; height: 20px; }
+.fh-leaf-3 { left: 62%; animation-delay: 8s; }
+.fh-leaf-4 { left: 72%; animation-delay: 2s; width: 18px; height: 18px; }
+.fh-leaf-5 { left: 38%; animation-delay: 10s; width: 22px; height: 22px; }
+.fh-leaf-6 { left: 55%; animation-delay: 6s; width: 16px; height: 16px; }
+@keyframes fh-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: .85; }
+  50% { transform: translate(-40px, 260px) rotate(160deg); }
+  90% { opacity: .7; }
+  100% { transform: translate(30px, 560px) rotate(320deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fh-leaf { animation: none; display: none; } }
+
+/* ---------- 分類卡片 ---------- */
+.fh-cats {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: -3.75rem;
+}
+.fh-cat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 252, 244, .92);
+  border: 1px solid rgba(232, 215, 181, .9);
+  box-shadow: var(--fh-shadow);
+  backdrop-filter: blur(6px);
+  text-decoration: none !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fh-cat:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -14px rgba(82, 107, 77, .45); }
+.fh-cat-icon {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  padding: 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 40%, #FFFDF7, #F4EBD7);
+}
+.fh-cat-icon svg { width: 100%; height: 100%; }
+.fh-cat-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.fh-cat-title { font-family: var(--fh-display); font-weight: 700; font-size: 1.3rem; color: var(--fh-ink); letter-spacing: .06em; }
+.fh-cat-desc { font-size: .88rem; color: var(--fh-wood); }
+.fh-cat-count { white-space: nowrap; }
+.fh-cat-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--fh-gold);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- 最新分享 + 側欄 ---------- */
+.fh-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin: 3rem 0 2rem;
+}
+.fh-sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: .6rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--fh-beige);
+}
+.fh-sec-title { display: flex; align-items: center; gap: .5rem; margin: 0; font-family: var(--fh-display); font-weight: 700; font-size: 1.7rem; color: var(--fh-ink); letter-spacing: .08em; }
+.fh-sec-icon { width: 34px; height: 34px; }
+.fh-sec-icon svg { width: 100%; height: 100%; }
+.fh-more { font-size: .9rem; color: var(--fh-wood) !important; text-decoration: none !important; }
+.fh-more:hover { color: var(--fh-forest) !important; }
+.fh-empty { color: var(--fh-wood); padding: 2rem 0; }
+
+.fh-post {
+  display: flex;
+  gap: 1.25rem;
+  padding: .9rem;
+  margin-bottom: .9rem;
+  border-radius: 1rem;
+  text-decoration: none !important;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.fh-post:hover { background: rgba(255, 252, 244, .9); box-shadow: var(--fh-shadow); }
+.fh-post-thumb {
+  flex: none;
+  width: 240px;
+  aspect-ratio: 16 / 10;
+  border-radius: .75rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #EEF2E8, #F5EBD6);
+  box-shadow: 0 6px 16px -10px rgba(118, 99, 77, .6);
+}
+.fh-post-thumb img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.fh-post-thumb-icon { width: 38%; }
+.fh-post-thumb-icon svg { width: 100%; height: auto; }
+.fh-post-text { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.fh-post-cat { font-size: .8rem; font-weight: 500; color: var(--fh-forest); letter-spacing: .08em; }
+.fh-post-title { font-family: var(--fh-display); font-weight: 700; font-size: 1.32rem; line-height: 1.45; color: var(--fh-ink); }
+.fh-post:hover .fh-post-title { color: var(--fh-forest); }
+.fh-post-desc {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: #6B5F4F;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fh-post-meta { font-size: .82rem; color: #9A8B74; margin-top: auto; }
+
+/* 濂的話:羊皮紙卡片 */
+.fh-quote {
+  position: relative;
+  margin: 2.6rem 0 1.5rem;
+  padding: 2.2rem 2rem 1.8rem 2.4rem;
+  border-radius: 6px 18px 8px 22px;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 250, 235, .9), transparent 70%),
+    linear-gradient(160deg, #F6E9CB, #EBD6AC);
+  box-shadow: inset 0 0 40px rgba(160, 120, 60, .25), var(--fh-shadow);
+  transform: rotate(-1.2deg);
+}
+.fh-quote blockquote { margin: 0; padding: 0; border: 0; quotes: none; }
+.fh-quote p { margin: 0 0 .2rem; font-family: var(--fh-display); font-size: 1.5rem; line-height: 1.75; color: #4A3F30; letter-spacing: .08em; }
+.fh-quote p:nth-child(even) { padding-left: 2em; }
+.fh-quote p:nth-child(2) { margin-bottom: .8rem; }
+.fh-quote figcaption { text-align: right; margin-top: .6rem; font-family: var(--fh-display); font-size: 1.3rem; color: var(--fh-wood); }
+.fh-quote-label { margin: 0 0 .6rem !important; font-family: "Noto Sans TC", sans-serif !important; font-size: .8rem !important; font-weight: 700; letter-spacing: .3em !important; color: var(--fh-gold) !important; padding: 0 !important; }
+.fh-quote blockquote { min-height: 7.5rem; transition: opacity .22s ease; }
+.fh-quote figcaption { transition: opacity .22s ease; }
+.fh-quote.fh-quote-fade blockquote, .fh-quote.fh-quote-fade figcaption { opacity: 0; }
+.fh-quote-long blockquote p { font-size: 1.22rem; line-height: 1.6; }
+.fh-quote-long blockquote p:nth-child(2) { margin-bottom: .2rem; }
+/* JS 換上隨機一句之前先藏起來,避免閃一下第一句 */
+#quoteCard blockquote[data-text], #quoteCard #quoteSource { opacity: 0; }
+#quoteCard.fh-quote-ready blockquote[data-text], #quoteCard.fh-quote-ready #quoteSource { opacity: 1; }
+#quoteCard.fh-quote-ready.fh-quote-fade blockquote, #quoteCard.fh-quote-ready.fh-quote-fade #quoteSource { opacity: 0; }
+#quoteSource { font-size: 1.02rem; letter-spacing: .04em; }
+.fh-quote-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.fh-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .95rem;
+  border-radius: 999px;
+  border: 1px solid var(--fh-forest);
+  background: var(--fh-forest);
+  color: #fff !important;
+  font-size: .88rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.fh-quote-btn:hover { background: #435A3F; }
+.fh-quote-btn-ghost { background: transparent; color: var(--fh-forest) !important; border-color: rgba(82, 107, 77, .5); }
+.fh-quote-btn-ghost:hover { background: rgba(82, 107, 77, .1); }
+.fh-quote-sprout { position: absolute; right: -10px; top: -26px; width: 56px; height: 56px; }
+.fh-quote-sprout svg { width: 100%; height: 100%; }
+.fh-about { padding: 0 .5rem; color: #5A4C3C; line-height: 1.85; }
+.fh-about p { margin: 0 0 .8rem; }
+
+/* ---------- 列表頁 ---------- */
+.fh-list-head { margin-bottom: 1.5rem; }
+.fh-list-title-row { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--fh-beige); }
+.fh-list-icon { flex: none; width: 72px; height: 72px; padding: 10px; border-radius: 999px; background: radial-gradient(circle at 50% 40%, #FFFDF7, #F1E6CE); box-shadow: var(--fh-shadow); }
+.fh-list-icon svg { width: 100%; height: 100%; }
+.fh-list-title { margin: 0; font-family: var(--fh-display); font-weight: 700; font-size: 2.3rem; color: var(--fh-ink); letter-spacing: .08em; }
+.fh-list-desc { margin: .2rem 0 0; color: var(--fh-wood); }
+.fh-list { max-width: 56rem; margin-top: 1.5rem; }
+
+/* ---------- 文章頁 ---------- */
+article h1, .prose h2, .prose h3 { font-family: var(--fh-display); letter-spacing: .03em; }
+.prose { --tw-prose-body: #4A4136; }
+.prose blockquote { border-left-color: var(--fh-gold); background: rgba(232, 215, 181, .28); border-radius: 0 .75rem .75rem 0; padding: .4rem 1.2rem; font-style: normal; }
+.prose a { text-decoration-color: var(--fh-gold); }
+.prose blockquote p { font-family: var(--fh-display); font-weight: 400; font-size: 1.15rem; color: #4A3F30; }
+.prose blockquote p:last-child:not(:first-child) { font-family: "Noto Sans TC", sans-serif; font-size: .92rem; color: var(--fh-wood); }
+
+/* ---------- 手機 ---------- */
+@media (max-width: 1024px) {
+  .fh-body { grid-template-columns: minmax(0, 1fr); }
+  .fh-side { max-width: 34rem; }
+}
+@media (max-width: 768px) {
+  .fh-brand-name { font-size: 1.3rem; }
+  .fh-brand-sub { font-size: .72rem; letter-spacing: .18em; }
+  .fh-logo { width: 46px; height: 46px; }
+  .fh-hero { min-height: 420px; }
+  .fh-hero-bg { object-position: 62% 40%; }
+  .fh-cats { grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-top: -3rem; }
+  .fh-post { flex-direction: column; gap: .7rem; padding: .6rem 0; }
+  .fh-post-thumb { width: 100%; }
+  .fh-post-thumb:not(:has(img)) { aspect-ratio: 16 / 6; }
+  .fh-post-thumb-icon { width: 22%; }
+  .fh-quote p { font-size: 1.3rem; }
+}
+
+/* ---------- 文章頁主題篩選 ---------- */
+.fh-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; }
+.fh-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--fh-beige);
+  background: rgba(255, 252, 244, .9);
+  color: var(--fh-ink);
+  font-family: var(--fh-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: .05em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.fh-tag:hover { border-color: var(--fh-leaf); }
+.fh-tag small { font-family: "Noto Sans TC", sans-serif; font-weight: 500; font-size: .78rem; color: var(--fh-wood); }
+.fh-tag[aria-pressed="true"] { background: var(--fh-forest); border-color: var(--fh-forest); color: #fff; }
+.fh-tag[aria-pressed="true"] small { color: var(--fh-beige); }
+.fh-tag-icon { width: 22px; height: 22px; }
+.fh-tag-icon svg { width: 100%; height: 100%; }
+.fh-post-wrap[hidden] { display: none; }

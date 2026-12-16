@@ -1,0 +1,47 @@
+# -- 網站設定 --
+# 主題文件:https://blowfish.page/docs/getting-started/
+
+theme = "blowfish"
+# 正式網址(部署前請確認)
+baseURL = "https://share-life-blog.apcs99.workers.dev/"
+defaultContentLanguage = "zh-tw"
+hasCJKLanguage = true
+
+enableRobotsTXT = true
+summaryLength = 0
+
+buildDrafts = false
+buildFuture = false
+
+enableEmoji = false
+
+[pagination]
+  pagerSize = 30
+
+[imaging]
+  anchor = 'Center'
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[sitemap]
+  changefreq = 'weekly'
+  filename = 'sitemap.xml'
+  priority = 0.5
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[related]
+  threshold = 0
+  includeNewer = true
+  toLower = false
+
+    [[related.indices]]
+        name = "tags"
+        weight = 100
+
+    [[related.indices]]
+        name = "date"
+        weight = 10

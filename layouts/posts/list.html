@@ -1,0 +1,40 @@
+{{ define "main" }}
+  {{/* 文章頁:上方三個主題 tag 篩選,直接在頁面上隱藏不符合的文章。
+       主題清單在 data/categories.yaml;首頁主題卡片連到 ?tag=主題 會預先選好 */}}
+  {{ $listPost := where site.RegularPages "Section" "in" site.Params.mainSections }}
+
+  <header class="fh-list-head">
+    {{ partial "breadcrumbs.html" . }}
+    <div class="fh-list-title-row">
+      <span class="fh-list-icon">{{ partial "forest/icon.html" "sprout" }}</span>
+      <div>
+        <h1 class="fh-list-title">{{ .Title }}</h1>
+        {{ with .Description }}<p class="fh-list-desc">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+  </header>
+
+  <div class="fh-tags" id="postTags" role="group" aria-label="依主題篩選">
+    <button type="button" class="fh-tag" data-tag="" aria-pressed="true">全部 <small>{{ len $listPost }}</small></button>
+    {{ range hugo.Data.categories }}
+      {{ $strTag := .tag }}
+      {{ $intCount := 0 }}
+      {{ range $listPost }}{{ if in (.Params.tags | default slice) $strTag }}{{ $intCount = add $intCount 1 }}{{ end }}{{ end }}
+      <button type="button" class="fh-tag" data-tag="{{ $strTag }}" aria-pressed="false">
+        <span class="fh-tag-icon">{{ partial "forest/icon.html" .icon }}</span>{{ $strTag }} <small>{{ $intCount }}</small>
+      </button>
+    {{ end }}
+  </div>
+
+  <section class="fh-list">
+    {{ range $listPost }}
+      <div class="fh-post-wrap" data-tags="{{ delimit (.Params.tags | default slice) "|" }}">
+        {{ partial "forest/post-row.html" . }}
+      </div>
+    {{ end }}
+    <p class="fh-empty" id="postEmpty" {{ if $listPost }}hidden{{ end }}>這個主題的第一篇分享正在醞釀中，敬請期待。</p>
+  </section>
+
+  {{ $js := resources.Get "js/post-filter.js" | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
