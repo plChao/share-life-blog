@@ -57,7 +57,7 @@ front matter 的 `tags` 第一個放主題名稱(要和上表一字不差),後�
 | 好句卡片 | `layouts/index.html`、`assets/js/quote-card.js`、`layouts/shortcodes/quote-list.html` |
 | 文章頁(主題篩選) | `layouts/posts/list.html`、`assets/js/post-filter.js` |
 
-首頁 hero 背景是 `assets/img/hero-forest.png`(禪意山林與蓮花溪流),換圖直接覆蓋這個檔案;畫面裁切位置在 `custom.css` 的 `.fh-hero-bg` `object-position`。logo 是從設計稿 `濂的分享欲：森林智慧生活誌.png` 裁出來的。
+首頁 hero 背景是 `assets/img/hero-forest.png`(禪意山林與蓮花溪流),換圖直接覆蓋這個檔案;畫面裁切位置在 `custom.css` 的 `.fh-hero-bg` `object-position`。logo 是從設計稿「濂的分享欲：森林智慧生活誌」裁出來的(設計稿已從 repo 移除,要找可以翻 git 歷史)。
 
 ## 部署
 
