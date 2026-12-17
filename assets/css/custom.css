@@ -29,6 +29,20 @@ body {
 .fh-brand-name { font-family: var(--fh-display); font-weight: 700; font-size: 1.55rem; color: var(--fh-forest); letter-spacing: .04em; }
 .fh-brand-sub { font-family: var(--fh-display); font-size: .82rem; color: var(--fh-wood); letter-spacing: .25em; }
 #menu-button + * , .main-menu nav a { font-weight: 500; }
+/* 右上角選單字:比網站名稱小一階,兩邊看起來份量差不多 */
+.main-menu nav a span.text-sm { font-size: 1.2rem; line-height: 1.4; letter-spacing: .06em; }
+/* 搜尋按鈕:配合選單字的大小,改成跟文章頁主題標籤同款的膠囊形 */
+#search-button {
+  gap: .45rem;
+  padding: .4rem .85rem;
+  border-radius: 999px;
+  border-color: var(--fh-beige);
+  background: rgba(255, 252, 244, .9);
+  color: var(--fh-wood);
+  font-size: 1rem;
+}
+#search-button:hover { border-color: var(--fh-leaf); color: var(--fh-forest); }
+#search-shortcut-hint { font-size: .8rem; color: inherit; letter-spacing: .02em; }
 .main-menu .active { color: var(--fh-forest); }
 .main-menu a:not(.fh-brand) span.active, .main-menu a:not(.fh-brand):hover span { text-decoration: underline; text-decoration-color: var(--fh-gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
@@ -344,3 +358,87 @@ article h1, .prose h2, .prose h3 { font-family: var(--fh-display); letter-spacin
 .fh-tag-icon { width: 22px; height: 22px; }
 .fh-tag-icon svg { width: 100%; height: 100%; }
 .fh-post-wrap[hidden] { display: none; }
+
+/* ---------- 深色模式:夜晚的森林 ----------
+   底色用帶綠的深墨色,文字用暖米色,強調色把森林綠提亮成嫩葉綠,金色保留。
+   主題本身的深色用 neutral-700/800/900(頁首、內文底色、邊框),這裡一起換成夜林色,
+   淺色模式完全不受影響。 */
+html.dark {
+  --color-neutral-600: 74, 80, 66;
+  --color-neutral-700: 52, 58, 47;
+  --color-neutral-800: 27, 30, 24;
+  --color-neutral-900: 19, 21, 17;
+  --fh-paper: #1B1E18;
+  --fh-ink: #EFE6D2;
+  --fh-wood: #BCAD93;
+  --fh-beige: #3A4033;
+  --fh-sage: #B3C6A0;
+  --fh-card: rgba(37, 42, 33, .92);
+  --fh-shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+html.dark body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(196, 154, 90, .08), transparent 60%),
+    radial-gradient(900px 500px at 0% 30%, rgba(169, 185, 154, .07), transparent 60%),
+    var(--fh-paper);
+}
+
+/* 頁首 */
+html.dark .fh-logo { box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+html.dark .fh-brand-name,
+html.dark .main-menu .active { color: var(--fh-sage); }
+html.dark #search-button { background: var(--fh-card); }
+html.dark #search-button:hover { border-color: #6B8865; color: var(--fh-sage); }
+
+/* 首頁 hero:背景圖壓暗,文字改成亮色 */
+html.dark .fh-hero { background: linear-gradient(180deg, #23271F 0%, #1E221B 55%, var(--fh-paper) 100%); }
+html.dark .fh-hero-bg { filter: brightness(.5) saturate(.8); }
+html.dark .fh-hero-text { background: radial-gradient(closest-side, rgba(27, 30, 24, .72), rgba(27, 30, 24, .35) 65%, transparent); }
+html.dark .fh-title { color: #C9D8B8; text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 8px 28px rgba(0, 0, 0, .55); }
+html.dark .fh-leaf { opacity: .6; }
+
+/* 分類卡片 */
+html.dark .fh-cat { background: var(--fh-card); border-color: var(--fh-beige); }
+html.dark .fh-cat:hover { box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .75); }
+/* 圖示用深綠、木棕畫的,底圈維持米色才看得清楚,只是調暗一點 */
+html.dark .fh-cat-icon,
+html.dark .fh-list-icon { background: radial-gradient(circle at 50% 40%, #EEE5D0, #D2C3A2); }
+html.dark .fh-cat-arrow { color: #1B1E18; }
+
+/* 最新分享 */
+html.dark .fh-more:hover { color: var(--fh-sage) !important; }
+html.dark .fh-post:hover { background: var(--fh-card); }
+html.dark .fh-post-thumb { background: linear-gradient(135deg, #2C3427, #352F24); box-shadow: inset 0 0 0 1px rgba(179, 198, 160, .12), 0 6px 16px -10px rgba(0, 0, 0, .8); }
+html.dark .fh-post-thumb img { filter: brightness(.92); }
+html.dark .fh-post-cat,
+html.dark .fh-post:hover .fh-post-title { color: var(--fh-sage); }
+html.dark .fh-post-desc { color: #C4B9A3; }
+html.dark .fh-post-meta { color: #9C8F79; }
+
+/* 好句卡片:深色羊皮紙 */
+html.dark .fh-quote {
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(214, 176, 111, .12), transparent 70%),
+    linear-gradient(160deg, #3A3326, #2A251C);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .35), var(--fh-shadow);
+}
+html.dark .fh-quote p { color: #EADCBC; }
+html.dark .fh-quote figcaption { color: #C6B28C; }
+html.dark .fh-quote-label { color: #D6B06F !important; }
+html.dark .fh-quote-btn { border-color: #6B8865; background: #5B7655; }
+html.dark .fh-quote-btn:hover { background: #6B8865; }
+html.dark .fh-quote-btn-ghost { background: transparent; color: var(--fh-sage) !important; border-color: rgba(179, 198, 160, .45); }
+html.dark .fh-quote-btn-ghost:hover { background: rgba(179, 198, 160, .12); }
+html.dark .fh-about { color: #CFC4AE; }
+
+/* 文章頁:淺色模式把內文設成深棕色,深色模式要改回亮色 */
+html.dark .prose { --tw-prose-body: #DDD3BF; }
+html.dark .prose blockquote { background: rgba(214, 176, 111, .08); }
+html.dark .prose blockquote p { color: #E6DCC6; }
+
+/* 文章頁主題篩選 */
+html.dark .fh-tag { background: var(--fh-card); }
+html.dark .fh-tag:hover { border-color: #6B8865; }
+html.dark .fh-tag[aria-pressed="true"] { background: #5B7655; border-color: #5B7655; color: #fff; }
+html.dark .fh-tag[aria-pressed="true"] small { color: #E8D7B5; }
