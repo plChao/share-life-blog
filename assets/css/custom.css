@@ -312,7 +312,10 @@ article h1, .prose h2, .prose h3 { font-family: var(--fh-display); letter-spacin
 .prose blockquote { border-left-color: var(--fh-gold); background: rgba(232, 215, 181, .28); border-radius: 0 .75rem .75rem 0; padding: .4rem 1.2rem; font-style: normal; }
 .prose a { text-decoration-color: var(--fh-gold); }
 .prose blockquote p { font-family: var(--fh-display); font-weight: 400; font-size: 1.15rem; color: #4A3F30; }
-.prose blockquote p:last-child:not(:first-child) { font-family: "Noto Sans TC", sans-serif; font-size: .92rem; color: var(--fh-wood); }
+/* 主題會在引用的頭尾自動加西式引號 “ ”,經文自己有「」,所以關掉 */
+.prose blockquote p::before, .prose blockquote p::after { content: none !important; }
+/* 引用裡「——」開頭的出處行(class 由 render-blockquote.html 加上) */
+.prose blockquote p.fh-quote-source { font-family: "Noto Sans TC", sans-serif; font-size: .92rem; color: var(--fh-wood); }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 1024px) {
